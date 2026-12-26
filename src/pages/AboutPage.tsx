@@ -1,7 +1,7 @@
 import React from 'react';
 import { PageId } from '../types/portfolio';
-import { DESIGNER_MANIFESTO, EDITORIAL_POSTER_IMAGE } from '../data/portfolioData';
-import { ArrowRight, Cpu, Mail, ExternalLink, Sparkles, GraduationCap, Palette } from 'lucide-react';
+import { DESIGNER_MANIFESTO } from '../data/portfolioData';
+import { ArrowRight, Mail, ExternalLink, Sparkles, GraduationCap, Palette, User } from 'lucide-react';
 
 interface AboutPageProps {
   onNavigate: (page: PageId) => void;
@@ -16,13 +16,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         <div className="flex items-center gap-2 text-xs font-mono tracking-[0.25em] text-orange-400 uppercase">
           <span>ABOUT ME</span>
           <span className="text-stone-600">/</span>
-          <span>TUMANEEN</span>
+          <span>PORTFOLIO</span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8">
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-bold uppercase text-[#ea580c] leading-[0.95] text-glow-orange">
-              LAYLA AL-MANSOOR<br />
+              ELENA CARTER<br />
               <span className="italic font-normal text-[#f97316]">BRAND IDENTITY & PACKAGING DESIGNER</span>
             </h1>
           </div>
@@ -38,61 +38,66 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       {/* Main Narrative Split: Portrait/Poster & About Story */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
-        {/* Left Visual: Studio Archival Poster with warm celestial aesthetic */}
+        {/* Left Visual: Celestial Person Icon Card */}
         <div className="lg:col-span-5 relative space-y-4">
-          <div className="relative aspect-[3/4] rounded overflow-hidden border border-orange-500/30 bg-[#0d0a08] shadow-[0_0_50px_rgba(234,88,12,0.15)] group">
-            <img
-              src={EDITORIAL_POSTER_IMAGE}
-              alt="Tumaneen — Layla Al-Mansoor Graphic Design Portfolio"
-              className="w-full h-full object-cover filter contrast-125 brightness-90 group-hover:scale-105 transition-transform duration-700 ease-out"
-              referrerPolicy="no-referrer"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0d0a08] via-transparent to-transparent opacity-80" />
-            
-            <div className="absolute bottom-6 left-6 right-6">
-              <span className="text-[10px] font-mono text-orange-400 uppercase tracking-widest block mb-1">
-                TUMANEEN ARCHIVE
+          <div className="relative aspect-[3/4] rounded overflow-hidden border border-orange-500/30 bg-[#0d0a08] shadow-[0_0_50px_rgba(234,88,12,0.15)] flex flex-col items-center justify-center p-8">
+            <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full border border-orange-500/40 bg-orange-500/5 flex items-center justify-center shadow-[0_0_60px_rgba(234,88,12,0.18)]">
+              <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full border border-orange-400/25 flex items-center justify-center">
+                <User className="w-20 h-20 sm:w-24 sm:h-24 text-orange-400 stroke-[1.25]" aria-label="Designer profile icon" />
+              </div>
+            </div>
+            <div className="mt-8 text-center space-y-1.5">
+              <span className="text-[10px] font-mono text-orange-400 uppercase tracking-widest block">
+                DESIGNER PROFILE
               </span>
-              <p className="text-base font-display font-semibold text-white">
+              <p className="text-xl font-display font-bold text-white tracking-wide">
+                ELENA CARTER
+              </p>
+              <p className="text-xs font-mono text-stone-400">
+                Brand Identity & Packaging
+              </p>
+            </div>
+            <div className="absolute bottom-6 left-6 right-6 text-center">
+              <p className="text-sm font-display italic text-stone-300">
                 "Architectural grids, typographic sensitivity, and tactile unboxing rituals."
               </p>
             </div>
           </div>
 
-          {/* Direct Contact Card under Portrait */}
+          {/* Direct Contact Card under Profile */}
           <div className="p-4 sm:p-5 rounded bg-[#120e0c] border border-orange-500/25 space-y-2.5 font-mono text-xs">
             <div className="text-[10px] text-orange-400 uppercase tracking-widest font-bold">
               CONTACT
             </div>
             <a
-              href="mailto:hello@tumaneen.studio"
+              href="mailto:hello@elenacarter.design"
               className="flex items-center justify-between gap-2 text-stone-200 hover:text-orange-400 transition-colors py-1 border-b border-orange-500/10"
             >
-              <span className="truncate">Email: hello@tumaneen.studio</span>
+              <span className="truncate">Email: hello@elenacarter.design</span>
               <Mail className="w-3.5 h-3.5 text-orange-400 shrink-0" />
             </a>
             <a
-              href="https://linkedin.com/in/layla-almansoor"
+              href="https://linkedin.com/in/elena-carter"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-between gap-2 text-stone-200 hover:text-orange-400 transition-colors py-1 border-b border-orange-500/10"
             >
-              <span className="truncate">LinkedIn: linkedin.com/in/layla-almansoor</span>
+              <span className="truncate">LinkedIn: linkedin.com/in/elena-carter</span>
               <ExternalLink className="w-3.5 h-3.5 text-orange-400 shrink-0" />
             </a>
             <a
-              href="https://behance.net/tumaneen-atelier"
+              href="https://behance.net/elenacarter"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-between gap-2 text-stone-200 hover:text-orange-400 transition-colors py-1"
             >
-              <span className="truncate">Behance: behance.net/tumaneen-atelier</span>
+              <span className="truncate">Behance: behance.net/elenacarter</span>
               <ExternalLink className="w-3.5 h-3.5 text-orange-400 shrink-0" />
             </a>
           </div>
         </div>
 
-        {/* Right Prose: Layla's Portfolio Story */}
+        {/* Right Prose: Elena's Portfolio Story */}
         <div className="lg:col-span-7 space-y-6 text-stone-300 font-sans text-base leading-relaxed">
           <p className="text-lg sm:text-xl text-orange-200 font-serif italic leading-relaxed">
             "{DESIGNER_MANIFESTO.bio}"
@@ -269,7 +274,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           }}
           className="inline-flex items-center gap-3 px-8 py-3.5 rounded-full border border-orange-500 bg-orange-500/10 hover:bg-orange-500 text-orange-400 hover:text-black font-mono text-xs uppercase tracking-[0.2em] transition-all cursor-pointer shadow-[0_0_25px_rgba(234,88,12,0.3)]"
         >
-          <span>CONNECT WITH LAYLA AL-MANSOOR</span>
+          <span>CONNECT WITH ELENA CARTER</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>

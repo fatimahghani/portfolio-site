@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Sparkles } from 'lucide-react';
 
-export type StarShapeMode = 'sun' | 'logo' | 'hand' | 'vortex-orbit' | 'atom';
+export type StarShapeMode = 'sun' | 'person' | 'hand' | 'vortex-orbit' | 'atom';
 
 interface InteractiveOrbitProps {
   shapeMode?: StarShapeMode;
@@ -62,7 +62,7 @@ interface StarDot {
   spreadOffsetX: number;
   spreadOffsetY: number;
   spreadSwirlAngle: number;
-  // About Section Target: Tumaneen Logotype
+  // About Section Target: Person Icon Silhouette
   logoX: number;
   logoY: number;
   isLogoEdge: boolean;
@@ -93,10 +93,10 @@ let cachedLogoPoints: { x: number; y: number; isEdge: boolean }[] | null = null;
 let cachedHandPoints: { x: number; y: number; isEdge: boolean }[] | null = null;
 
 /**
- * Draws the Tumaneen geometric Kufic-arch logotype
+ * Draws a crisp, balanced circular person icon silhouette
  * centered at (cx, cy) with the requested scale.
  */
-function drawTumaneenLogotypeGeometry(
+function drawPersonIconGeometry(
   ctx: CanvasRenderingContext2D,
   cx: number,
   cy: number,
@@ -105,84 +105,33 @@ function drawTumaneenLogotypeGeometry(
   ctx.save();
   ctx.translate(cx, cy);
   ctx.scale(scale, scale);
-  ctx.translate(-300, -168);
 
-  const strokeW = 26;
-  ctx.lineWidth = strokeW;
-  ctx.lineCap = 'butt';
-  ctx.lineJoin = 'miter';
-
-  // 1. Far-Left Sweeping Outer Arch
+  // Outer avatar halo ring
+  ctx.lineWidth = 14;
   ctx.beginPath();
-  ctx.arc(110, 308, 92, Math.PI, 1.5 * Math.PI, false);
+  ctx.arc(0, 0, 155, 0, Math.PI * 2);
   ctx.stroke();
 
-  // 2. Left-Center Horizontal Foot + Vertical Rise + Sweeping Upper Arch
+  // Subtle inner orbital accent clip so shoulders curve neatly inside the ring
+  ctx.save();
   ctx.beginPath();
-  ctx.moveTo(64, 282);
-  ctx.lineTo(146, 282);
-  ctx.lineTo(146, 234);
-  ctx.quadraticCurveTo(146, 148, 232, 148);
-  ctx.lineTo(270, 148);
-  ctx.stroke();
+  ctx.arc(0, 0, 134, 0, Math.PI * 2);
+  ctx.clip();
 
-  // 3. Center Vertical Pillar with Rounded Top-Left Shoulder
+  // Circular head
   ctx.beginPath();
-  ctx.moveTo(287, 256);
-  ctx.lineTo(287, 118);
-  ctx.quadraticCurveTo(287, 96, 313, 96);
-  ctx.lineTo(313, 256);
+  ctx.arc(0, -44, 46, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Smooth rounded shoulders / bust
+  ctx.beginPath();
+  ctx.ellipse(0, 118, 102, 94, 0, Math.PI, 0, false);
+  ctx.lineTo(102, 160);
+  ctx.lineTo(-102, 160);
   ctx.closePath();
   ctx.fill();
 
-  // 4. Center Top Curved Crown / Flag
-  ctx.beginPath();
-  ctx.moveTo(314, 52);
-  ctx.quadraticCurveTo(276, 56, 266, 94);
-  ctx.lineTo(266, 114);
-  ctx.quadraticCurveTo(284, 82, 314, 78);
-  ctx.closePath();
-  ctx.fill();
-
-  // 5. Right-Center Arch + Vertical Drop + Long Horizontal Baseline + Curved Tip
-  ctx.beginPath();
-  ctx.arc(382, 214, 53, 1.14 * Math.PI, 2 * Math.PI, false);
-  ctx.lineTo(435, 286);
-  ctx.lineTo(524, 286);
-  ctx.quadraticCurveTo(548, 286, 552, 310);
-  ctx.stroke();
-
-  // 6. Right Vertical Stem with Rounded Top-Left Shoulder
-  ctx.beginPath();
-  ctx.moveTo(460, 258);
-  ctx.lineTo(460, 152);
-  ctx.quadraticCurveTo(460, 132, 486, 132);
-  ctx.lineTo(486, 258);
-  ctx.closePath();
-  ctx.fill();
-
-  // 7. Far-Right Sweeping Outer Arch
-  ctx.beginPath();
-  ctx.arc(486, 310, 94, 1.5 * Math.PI, 2 * Math.PI, false);
-  ctx.stroke();
-
-  // 8. The 7 Signature Diacritical Circular Dots
-  const dots: [number, number, number][] = [
-    [42, 182, 15.5],
-    [180, 100, 15.5],
-    [186, 260, 14.5],
-    [231, 216, 14.5],
-    [300, 22, 15.5],
-    [374, 216, 14.5],
-    [473, 104, 15.5],
-  ];
-
-  for (const [dx, dy, dr] of dots) {
-    ctx.beginPath();
-    ctx.arc(dx, dy, dr, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
+  ctx.restore();
   ctx.restore();
 }
 
@@ -324,16 +273,16 @@ function sampleGeometryStarDots(
   return result;
 }
 
-function getCachedLogotypeStarDots(logicalSize: number, targetCount: number) {
+function getCachedPersonIconStarDots(logicalSize: number, targetCount: number) {
   if (cachedLogoPoints && cachedLogoPoints.length === targetCount) {
     return cachedLogoPoints;
   }
   cachedLogoPoints = sampleGeometryStarDots(
     logicalSize,
     targetCount,
-    (ctx, cx, cy) => drawTumaneenLogotypeGeometry(ctx, cx, cy, 0.76),
-    285,
-    225
+    (ctx, cx, cy) => drawPersonIconGeometry(ctx, cx, cy, 0.82),
+    240,
+    240
   );
   return cachedLogoPoints;
 }
@@ -480,7 +429,7 @@ export const InteractiveOrbit: React.FC<InteractiveOrbitProps> = ({
     const totalCount = coreCount + orbitCount + surroundingCount;
 
     const logoPoints =
-      shapeMode === 'logo' ? getCachedLogotypeStarDots(logicalSize, totalCount) : [];
+      shapeMode === 'person' ? getCachedPersonIconStarDots(logicalSize, totalCount) : [];
     const handPoints =
       shapeMode === 'hand' ? getCachedServicesHandGearStarDots(logicalSize, totalCount) : [];
 
@@ -636,7 +585,7 @@ export const InteractiveOrbit: React.FC<InteractiveOrbitProps> = ({
       const hp = handPoints[i] || { x: cx, y: cy, isEdge: false };
 
       const isEdgeDot =
-        shapeMode === 'logo'
+        shapeMode === 'person'
           ? lp.isEdge
           : shapeMode === 'hand'
           ? hp.isEdge
@@ -904,12 +853,12 @@ export const InteractiveOrbit: React.FC<InteractiveOrbitProps> = ({
         ctx.restore();
       }
 
-      if (shapeMode === 'logo' && spread < 0.75 && rebirth > 0.4) {
+      if (shapeMode === 'person' && spread < 0.75 && rebirth > 0.4) {
         ctx.save();
-        ctx.globalAlpha = (1 - spread) * rebirth * 0.035;
+        ctx.globalAlpha = (1 - spread) * rebirth * 0.04;
         ctx.fillStyle = '#fb923c';
         ctx.strokeStyle = '#fb923c';
-        drawTumaneenLogotypeGeometry(ctx, cx, cy, 0.76);
+        drawPersonIconGeometry(ctx, cx, cy, 0.82);
         ctx.restore();
       }
 
@@ -1090,7 +1039,7 @@ export const InteractiveOrbit: React.FC<InteractiveOrbitProps> = ({
         let sculptedY = sunY;
         let sculptedZ = sunZ;
 
-        if (shapeMode === 'logo') {
+        if (shapeMode === 'person') {
           sculptedX = d.logoX + flowWaveX * 0.28;
           sculptedY = d.logoY + flowWaveY * 0.28;
           sculptedZ = d.isLogoEdge ? 24 : 8;
@@ -1366,8 +1315,8 @@ export const InteractiveOrbit: React.FC<InteractiveOrbitProps> = ({
       : 'SWIRLING SPIRAL GALAXY ORBIT';
 
   const shapeTitle =
-    shapeMode === 'logo'
-      ? 'TUMANEEN LOGOTYPE'
+    shapeMode === 'person'
+      ? 'DESIGNER PROFILE'
       : shapeMode === 'hand'
       ? 'SERVICES HAND & GEAR'
       : shapeMode === 'vortex-orbit'

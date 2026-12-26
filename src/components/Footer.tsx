@@ -10,7 +10,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, grainIntensity, onCycleGrain }) => {
   return (
-    <footer className="relative bg-[#090706] text-[#e7d8cc] border-t border-orange-500/20 overflow-hidden pt-20 pb-12">
+    <footer className="relative bg-[#090706] text-[#e7d8cc] border-t border-orange-500/20 border-b-2 border-b-orange-500/35 overflow-hidden pt-20 pb-12">
       
       {/* Background Celestial Crescent Horizon Glow (as in reference image) */}
       <div className="absolute right-0 bottom-0 w-[550px] h-[340px] pointer-events-none opacity-45 overflow-hidden">

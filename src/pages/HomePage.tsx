@@ -705,7 +705,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center w-full">
             
-            {/* Left Column: About Layla Al-Mansoor Text */}
+            {/* Left Column: About Elena Carter Text */}
             <div
               ref={aboutTextRef}
               style={getAppearStyle(textTransitions.about)}
@@ -717,11 +717,11 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
 
               <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold uppercase text-[#ea580c] leading-tight text-glow-orange">
-                LAYLA AL-MANSOOR
+                ELENA CARTER
               </h2>
 
               <p className="text-sm sm:text-base text-stone-200 font-sans leading-relaxed max-w-xl">
-                I am a principal brand identity and packaging designer blending <span className="text-white font-medium">architectural grid systems</span> with an uncompromising dedication to tactile visual craft. Through Tumaneen Creative Atelier, I design bespoke brand marks, structural packaging, editorial layouts, and motion graphics for <span className="text-orange-400 font-medium">cultural and luxury houses worldwide</span>.
+                I am a principal brand identity and packaging designer blending <span className="text-white font-medium">architectural grid systems</span> with an uncompromising dedication to tactile visual craft. Through my independent design practice, I create bespoke brand marks, structural packaging, editorial layouts, and motion graphics for <span className="text-orange-400 font-medium">cultural and luxury houses worldwide</span>.
               </p>
 
               <div className="space-y-2.5 pt-1 font-mono text-xs text-stone-300">
@@ -735,7 +735,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
                 <div className="flex items-start sm:items-center gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0 mt-1.5 sm:mt-0" />
-                  <span>Studio Practice · Principal Designer at Tumaneen Creative Atelier</span>
+                  <span>Studio Practice · Principal Designer, Independent Creative Studio</span>
                 </div>
                 <div className="flex items-start sm:items-center gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0 mt-1.5 sm:mt-0" />
@@ -743,7 +743,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
                 <div className="flex items-start sm:items-center gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0 mt-1.5 sm:mt-0" />
-                  <span className="text-orange-300">Tumaneen Atelier · Comprehensive Creative Direction & Visual Systems</span>
+                  <span className="text-orange-300">Independent Studio · Comprehensive Creative Direction & Visual Systems</span>
                 </div>
               </div>
 
@@ -771,14 +771,14 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
 
-            {/* Right Column: Refined Signature Emblem with Before-Project Appearance & Disappearance */}
+            {/* Right Column: Person Icon Orbit with Before-Project Appearance & Disappearance */}
             <div className="lg:col-span-6 flex flex-col items-center justify-center relative">
               <div
                 ref={aboutSlotRef}
                 className="w-full max-w-[240px] sm:max-w-[350px] md:max-w-[420px] lg:max-w-[480px] flex items-center justify-center relative"
               >
                 <InteractiveOrbit
-                  shapeMode="logo"
+                  shapeMode="person"
                   size="large"
                   scrollRotation={scrollY * 0.12}
                   orbitRebirthProgress={sectionForms.about}
@@ -794,8 +794,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse shrink-0" />
                 <span>
                   {sectionForms.about < 0.45
-                    ? 'CALLIGRAPHIC HARMONY · FORM IN FLUX'
-                    : 'TUMANEEN (طَمْأَنِينَة) · BESPOKE CALLIGRAPHIC MONOGRAM'}
+                    ? 'SILHOUETTE · FORM IN FLUX'
+                    : 'ELENA CARTER · DESIGNER PROFILE'}
                 </span>
               </div>
             </div>
@@ -882,14 +882,14 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
 
               <div className="pt-4 border-t border-orange-500/15 space-y-1.5 text-xs font-mono">
-                <a href="mailto:hello@tumaneen.studio" className="block text-stone-300 hover:text-orange-400 truncate">
-                  ✉ hello@tumaneen.studio
+                <a href="mailto:hello@elenacarter.design" className="block text-stone-300 hover:text-orange-400 truncate">
+                  ✉ hello@elenacarter.design
                 </a>
-                <a href="https://linkedin.com/in/layla-almansoor" target="_blank" rel="noopener noreferrer" className="block text-stone-300 hover:text-orange-400 truncate">
-                  ↗ linkedin.com/in/layla-almansoor
+                <a href="https://linkedin.com/in/elena-carter" target="_blank" rel="noopener noreferrer" className="block text-stone-300 hover:text-orange-400 truncate">
+                  ↗ linkedin.com/in/elena-carter
                 </a>
-                <a href="https://behance.net/tumaneen-atelier" target="_blank" rel="noopener noreferrer" className="block text-stone-300 hover:text-orange-400 truncate">
-                  ↗ behance.net/tumaneen-atelier
+                <a href="https://behance.net/elenacarter" target="_blank" rel="noopener noreferrer" className="block text-stone-300 hover:text-orange-400 truncate">
+                  ↗ behance.net/elenacarter
                 </a>
               </div>
             </div>

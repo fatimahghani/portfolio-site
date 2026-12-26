@@ -441,24 +441,24 @@ export const SERVICES_DATA: ServiceItem[] = [
 ];
 
 export const DESIGNER_MANIFESTO = {
-  name: 'Layla Al-Mansoor',
+  name: 'Elena Carter',
   role: 'Principal Brand Identity, Packaging & Graphic Designer',
   headline: 'Crafting Brand Identities & Visual Systems with Gravitational Depth',
-  brand: 'TUMANEEN',
+  brand: 'PORTFOLIO',
   status: 'Principal Brand & Packaging Designer · BFA Communication Design',
   location: 'Dubai · London · Available Worldwide for Brand Commissions',
-  experience: 'Principal Designer at Tumaneen Creative Atelier',
+  experience: 'Principal Designer, Independent Creative Studio',
   credo: 'Visual storytelling, packaging architecture, and enduring design systems.',
   contact: {
-    email: 'hello@tumaneen.studio',
-    linkedin: 'linkedin.com/in/layla-almansoor',
-    linkedinUrl: 'https://linkedin.com/in/layla-almansoor',
-    behance: 'behance.net/tumaneen-atelier',
-    behanceUrl: 'https://behance.net/tumaneen-atelier',
-    instagram: 'instagram.com/tumaneen.studio',
-    instagramUrl: 'https://www.instagram.com/tumaneen.studio',
+    email: 'hello@elenacarter.design',
+    linkedin: 'linkedin.com/in/elena-carter',
+    linkedinUrl: 'https://linkedin.com/in/elena-carter',
+    behance: 'behance.net/elenacarter',
+    behanceUrl: 'https://behance.net/elenacarter',
+    instagram: 'instagram.com/elenacarter.design',
+    instagramUrl: 'https://www.instagram.com/elenacarter.design',
   },
-  bio: 'I am Layla Al-Mansoor—a brand identity and packaging designer blending architectural grid precision with an unwavering dedication to tactile visual craft. Through Tumaneen Creative Atelier, I build bespoke brand identities, structural packaging systems, and expressive bilingual typography that leave a lasting imprint.',
+  bio: 'I am Elena Carter—a brand identity and packaging designer blending architectural grid precision with an unwavering dedication to tactile visual craft. Through my independent design practice, I build bespoke brand identities, structural packaging systems, and expressive bilingual typography that leave a lasting imprint.',
   storyParagraphs: [
     'Throughout my practice as an independent brand and packaging designer, I partner with visionary founders, cultural institutions, and luxury ateliers to translate heritage and strategic vision into cohesive visual universes. Through disciplined grid architecture, nuanced color chemistry, structural packaging craft, and expressive illustration, I define how a brand speaks, feels, and endures across every touchpoint.',
     'Trained in Communication Design & Visual Systems, my practice is rooted in typographic harmony, material exploration, and multisensory storytelling. Today, I lead creative direction, brand identity systems, and motion design—leveraging industry-standard tools including Adobe Illustrator, Photoshop, Figma, After Effects, and Affinity Designer for clients worldwide.'
@@ -476,7 +476,7 @@ export const DESIGNER_MANIFESTO = {
     },
     {
       label: 'STUDIO PRACTICE',
-      value: 'Tumaneen Atelier',
+      value: 'Independent Studio',
       detail: 'Independent creative direction & luxury packaging commissions globally'
     }
   ],

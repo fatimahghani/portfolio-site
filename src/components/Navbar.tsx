@@ -32,10 +32,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
         <button
           onClick={() => handleNavClick('home')}
           className="text-base sm:text-xl font-mono tracking-widest text-[#e7d8cc] hover:text-orange-400 transition-colors flex items-center gap-1.5 sm:gap-2 cursor-pointer group shrink-0"
-          aria-label="Return to Tumaneen homepage"
+          aria-label="Return to Portfolio homepage"
         >
           <span className="text-orange-500 font-bold group-hover:rotate-90 transition-transform duration-300">+</span>
-          <span className="font-semibold tracking-[0.18em] sm:tracking-[0.22em]">TUMANEEN</span>
+          <span className="font-semibold tracking-[0.18em] sm:tracking-[0.22em]">PORTFOLIO</span>
         </button>
 
         {/* Zone 2: 4 clean text navigation links */}
